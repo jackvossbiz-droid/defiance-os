@@ -155,16 +155,20 @@ export default function Results({ scores, onRestart }) {
   const sorted = [...categoryScores].sort((a, b) => a.score - b.score)
   const weakestTwo = sorted.slice(0, 2)
   const [copied, setCopied] = useState(false)
+  const [manualCopy, setManualCopy] = useState(false)
+
+  // Score + tier only — no personal data.
+  const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours?`
 
   const share = async () => {
-    // Score + tier only — no personal data.
-    const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours?`
     try {
       await navigator.clipboard.writeText(summary)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      window.prompt('Copy your score summary:', summary)
+      // Clipboard access can be blocked (e.g. sandboxed iframes) —
+      // fall back to showing the text so it can be copied by hand.
+      setManualCopy(true)
     }
   }
 
@@ -217,6 +221,16 @@ export default function Results({ scores, onRestart }) {
         >
           {copied ? 'Copied to clipboard' : 'Share my score'}
         </button>
+        {manualCopy && (
+          <div className="rounded-card border border-stone-warm/60 bg-white/60 p-4 text-left">
+            <p className="text-xs font-medium uppercase tracking-widest text-stone-warm">
+              Press and hold to copy
+            </p>
+            <p className="mt-2 select-all text-sm leading-relaxed text-ink">
+              {summary}
+            </p>
+          </div>
+        )}
         <button
           onClick={onRestart}
           className="mt-2 text-sm font-medium text-slate-warm transition-opacity hover:opacity-70"
