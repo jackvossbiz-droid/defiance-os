@@ -282,11 +282,41 @@ export const QUESTIONS = CATEGORIES.flatMap((category, categoryIndex) =>
 export const TOTAL_QUESTIONS = QUESTIONS.length
 
 export const TIERS = [
-  { min: 0, max: 199, tier: 1, name: 'Fragile' },
-  { min: 200, max: 399, tier: 2, name: 'Exposed' },
-  { min: 400, max: 599, tier: 3, name: 'Stable' },
-  { min: 600, max: 799, tier: 4, name: 'Resilient' },
-  { min: 800, max: 1000, tier: 5, name: 'Defiant' },
+  {
+    min: 0,
+    max: 199,
+    tier: 1,
+    name: 'Fragile',
+    description: 'A single bad week would hit hard. Start with water and food basics.',
+  },
+  {
+    min: 200,
+    max: 399,
+    tier: 2,
+    name: 'Exposed',
+    description: 'You’d manage a short disruption, but the gaps would show fast.',
+  },
+  {
+    min: 400,
+    max: 599,
+    tier: 3,
+    name: 'Stable',
+    description: 'Solid foundations. Closing your weakest gaps moves you up a tier.',
+  },
+  {
+    min: 600,
+    max: 799,
+    tier: 4,
+    name: 'Resilient',
+    description: 'Prepared for most disruptions. Refine, restock, and practice.',
+  },
+  {
+    min: 800,
+    max: 1000,
+    tier: 5,
+    name: 'Defiant',
+    description: 'Your household can stand on its own. Keep it sharp.',
+  },
 ]
 
 export function getTier(score) {

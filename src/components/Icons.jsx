@@ -14,12 +14,12 @@ export function ShieldLogo({ className }) {
         d="M24 2 C37 2 44 5 44 12 C44 29 36 40 24 46 C12 40 4 29 4 12 C4 5 11 2 24 2 Z"
         fill="currentColor"
       />
-      <path
-        d="M24 14 v12 M24 31.5 v2.5"
-        stroke="#F1EFE8"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
+      {/* ascending readiness bars */}
+      <g fill="#F1EFE8">
+        <rect x="14.5" y="24" width="4.5" height="9" rx="2.25" />
+        <rect x="21.75" y="19" width="4.5" height="14" rx="2.25" />
+        <rect x="29" y="14" width="4.5" height="19" rx="2.25" />
+      </g>
     </svg>
   )
 }
