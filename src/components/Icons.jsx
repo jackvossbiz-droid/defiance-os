@@ -115,6 +115,43 @@ function SkillsIcon(props) {
   )
 }
 
+export function BookIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" {...props} aria-hidden="true">
+      <g {...strokeProps}>
+        <path d="M12 6.5C10 4.8 7.3 4.2 4 4.5v13.8c3.3-.3 6 .3 8 2 2-1.7 4.7-2.3 8-2V4.5c-3.3-.3-6 .3-8 2Z" />
+        <path d="M12 6.5v13.8" />
+      </g>
+    </svg>
+  )
+}
+
+export function NewsIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" {...props} aria-hidden="true">
+      <g {...strokeProps}>
+        <path d="M4.5 5h12v14a2 2 0 0 0 2-2V8h1.5v9a3.5 3.5 0 0 1-3.5 3.5H7A2.5 2.5 0 0 1 4.5 18V5Z" />
+        <path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4" />
+      </g>
+    </svg>
+  )
+}
+
+export function CheckIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" {...props} aria-hidden="true">
+      <path
+        d="M5 12.5 10 17.5 19 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export const CATEGORY_ICONS = {
   food: FoodIcon,
   water: WaterIcon,

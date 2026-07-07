@@ -203,7 +203,7 @@ export default function Results({ scores, onRestart }) {
   const [manualCopy, setManualCopy] = useState(false)
 
   // Score + tier only — no personal data.
-  const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours?`
+  const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours? defianceos.com`
 
   const share = async () => {
     try {
