@@ -1,0 +1,5 @@
+# DefianceOS
+
+A household readiness assessment: 24 questions across 8 categories, producing a Defiance Score out of 1,000 with tiered results and product recommendations. Built with React + Vite + Tailwind CSS — fully static, no backend, all state client-side.
+
+**Run locally:** `npm install && npm run dev`. **Swap affiliate links:** every recommended product lives in the `PRODUCTS` const array in [`src/data/products.js`](src/data/products.js) — replace each `href: '#'` with your affiliate URL (names, benefits, and score gains are plain strings you can edit in the same place). **Hook up email:** the 90-day-plan capture currently `console.log`s the address; the integration point is marked with a comment block in `EmailCapture` inside [`src/components/Results.jsx`](src/components/Results.jsx). **Deploy:** run `npm run build` and serve the `dist/` folder — on **Netlify** set build command `npm run build` and publish directory `dist`; on **Vercel** just import the repo (it auto-detects Vite) or accept the defaults of build command `npm run build` and output directory `dist`. No environment variables are required.
