@@ -201,11 +201,29 @@ export default function Results({ scores, onRestart }) {
   const weakestTwo = sorted.slice(0, 2)
   const [copied, setCopied] = useState(false)
   const [manualCopy, setManualCopy] = useState(false)
+  const [showAllGear, setShowAllGear] = useState(false)
 
-  // Score + tier only — no personal data.
-  const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours? defianceos.com`
+  // Share carries the score, tier, and a results link — no personal data.
+  // The link encodes the 8 category scores as 3-digit groups (?r=...), which
+  // App.jsx decodes so recipients land straight on this screen.
+  const shareBase = window.location.protocol.startsWith('http')
+    ? `${window.location.origin}${window.location.pathname}`
+    : 'https://defianceos.com/'
+  const shareUrl = `${shareBase}?r=${categoryScores
+    .map((c) => String(c.score).padStart(3, '0'))
+    .join('')}`
+  const summary = `My household Defiance Score: ${total}/1000 — Tier ${tier.tier} "${tier.name}". How ready is yours? ${shareUrl}`
 
   const share = async () => {
+    // Prefer the native share sheet on phones.
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: summary })
+        return
+      } catch (err) {
+        if (err.name === 'AbortError') return // user closed the sheet
+      }
+    }
     try {
       await navigator.clipboard.writeText(summary)
       setCopied(true)
@@ -271,6 +289,51 @@ export default function Results({ scores, onRestart }) {
             <ProductCard key={category.id} category={category} />
           ))}
         </div>
+
+        {/* Remaining recommendations, collapsed by default */}
+        {showAllGear ? (
+          <div className="mt-3 flex flex-col gap-2">
+            {sorted.slice(2).map((category) => {
+              const product = getProductForCategory(category.id)
+              if (!product) return null
+              return (
+                <div
+                  key={category.id}
+                  className="flex items-center gap-3 rounded-card border border-stone-warm/50 bg-white/60 px-4 py-3"
+                >
+                  <CategoryIcon
+                    categoryId={category.id}
+                    className="h-4 w-4 shrink-0 text-slate-warm"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-ink">
+                      {product.name}
+                    </p>
+                    <p className="text-xs text-slate-warm">{product.gain}</p>
+                  </div>
+                  <a
+                    href={product.href}
+                    className="shrink-0 rounded-full border border-ink px-3.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                  >
+                    View
+                  </a>
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <button
+            onClick={() => setShowAllGear(true)}
+            className="mt-3 w-full rounded-card border border-stone-warm/60 px-5 py-3 text-sm font-medium text-slate-warm transition-colors hover:border-slate-warm hover:text-ink"
+          >
+            Show all 8 recommendations
+          </button>
+        )}
+
+        <p className="mt-4 text-xs leading-relaxed text-stone-warm">
+          Product links may earn DefianceOS a commission, at no extra cost to
+          you.
+        </p>
       </div>
 
       {/* CTAs */}

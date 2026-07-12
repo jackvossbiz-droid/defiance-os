@@ -1,0 +1,23 @@
+{
+  "name": "DefianceOS — Household Readiness",
+  "short_name": "DefianceOS",
+  "description": "Answer 24 questions across 8 categories. Get your Defiance Score out of 1,000 — free.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F1EFE8",
+  "theme_color": "#F1EFE8",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
