@@ -22,7 +22,8 @@ const page = await browser.newPage({ viewport: { width: 430, height: 900 } })
 ```
 
 Happy-path flow worth driving after any change: welcome → profile → 12-question questionnaire
-(every question skippable) → 8 "Simulate shot" clicks → "Identify items" → review (confirm pan
+(every question skippable) → 8 guided shots (use `setInputFiles` on the hidden `input[type=file]`
+for real-photo coverage, or click "Skip this shot") → "Identify items" → review (confirm pan
 "Yes, and it is scratched"; correct the low-confidence bottle via "Wrong item" → `bottle-plastic`;
 add `spatula-plastic`) → 5 follow-ups → results → plan → progress → "Simulate rescan".
 

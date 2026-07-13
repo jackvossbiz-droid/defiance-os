@@ -14,18 +14,21 @@ export function Welcome({ dispatch }: { dispatch: (a: Action) => void }) {
       <Card>
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold" style={{ textWrap: 'balance' }}>
-            Scan your kitchen. Get the smartest next three changes.
+            Point your camera at your kitchen. Get the smartest next three changes.
           </h1>
           <p className="text-sm leading-relaxed text-[var(--muted)]">
-            UNSEEN looks at the products you actually own and how you actually use them, then ranks the most meaningful, affordable changes —
-            with the evidence and its limits shown for every single one.
+            You photograph what you actually own; AI identifies the products and probable materials; UNSEEN ranks the most meaningful,
+            affordable changes — with the evidence and its limits shown for every single one.
           </p>
           <ul className="space-y-1.5 text-sm text-[var(--ink)]">
             <li>1 · Answer a few questions about your habits</li>
-            <li>2 · Walk through a guided Kitchen Scan</li>
-            <li>3 · Confirm what was found — you have the final say</li>
+            <li>2 · Photograph your kitchen — 8 guided shots</li>
+            <li>3 · Confirm what the AI found — you have the final say</li>
             <li>4 · Get a plan sized to your budget</li>
           </ul>
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
+            In this demo, photos never leave your browser and the AI identification is a scripted stand-in for the real vision backend.
+          </p>
         </div>
       </Card>
       <Button onClick={() => dispatch({ type: 'GO', step: 'profile' })}>Try the demo kitchen (~3 min)</Button>

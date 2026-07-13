@@ -1,14 +1,24 @@
-/** The simulated guided Kitchen Scan, identification review, and Follow-up Questions. */
-import { useEffect, useState } from 'react'
+/** The guided Kitchen Scan (real camera capture, client-side only), identification review, and Follow-up Questions. */
+import { useEffect, useRef, useState } from 'react'
 import type { Action, AppState } from '../state'
 import { addableCatalogEntries, detectedByKey } from '../state'
 import { CAPTURE_SCRIPT, DETECTED } from '../data/scenario'
 import { CATALOG, catalogById } from '../data/catalog'
 import { Button, Card, OptionList, SectionTitle } from '../ui'
 
-export function ScanSim({ dispatch }: { dispatch: (a: Action) => void }) {
-  const [captured, setCaptured] = useState(0)
+function CameraGlyph() {
+  return (
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1.5">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+      <circle cx="12" cy="13" r="4" />
+    </svg>
+  )
+}
+
+export function ScanSim({ state, dispatch }: { state: AppState; dispatch: (a: Action) => void }) {
   const [identifying, setIdentifying] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const captured = state.scanShotsDone
 
   useEffect(() => {
     if (!identifying) return
@@ -25,22 +35,63 @@ export function ScanSim({ dispatch }: { dispatch: (a: Action) => void }) {
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--surface-2)] border-t-[var(--accent)]" aria-hidden="true" />
         <p className="font-medium">Identifying visible items…</p>
         <p className="max-w-[36ch] text-sm text-[var(--muted)]">
-          Matching photos against the item catalog. The camera identifies visible products and probable materials — nothing microscopic.
+          The camera identifies visible products and probable materials — nothing microscopic. In this demo the identification list is
+          pre-scripted; the real app reads your photos through a private vision backend.
         </p>
       </div>
     )
   }
 
+  const currentPrompt = CAPTURE_SCRIPT[captured]
+
   return (
     <div className="flex flex-col gap-5">
-      <SectionTitle sub="Photo-first: 8 guided shots cover a typical kitchen. In this demo, captures are simulated — your camera is never used.">
-        Guided Kitchen Scan
+      <SectionTitle sub="8 guided shots cover a typical kitchen. Photos stay on this device — in this demo nothing is uploaded anywhere.">
+        Point your camera
       </SectionTitle>
-      <Card>
+
+      {currentPrompt && (
+        <Card>
+          <div className="space-y-3">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
+              Shot {captured + 1} of {CAPTURE_SCRIPT.length}
+            </p>
+            <p className="text-lg font-semibold" style={{ textWrap: 'balance' }}>
+              {currentPrompt}
+            </p>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="sr-only"
+              aria-label={`Take photo: ${currentPrompt}`}
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                if (f) dispatch({ type: 'SHOT_DONE', photoUrl: URL.createObjectURL(f) })
+                e.target.value = ''
+              }}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Button onClick={() => fileRef.current?.click()}>
+                <CameraGlyph />
+                Take photo
+              </Button>
+              <Button variant="ghost" onClick={() => dispatch({ type: 'SHOT_DONE', photoUrl: null })}>
+                Skip this shot
+              </Button>
+            </div>
+            <p className="text-xs text-[var(--muted)]">On a phone this opens your camera; on a computer, a file picker. Skipping is always fine.</p>
+          </div>
+        </Card>
+      )}
+
+      <Card tone="soft">
         <ol className="space-y-2">
           {CAPTURE_SCRIPT.map((prompt, i) => {
             const done = i < captured
             const active = i === captured
+            const photo = state.photos.find((p) => p.step === i)
             return (
               <li key={prompt} className={`flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
                 <span
@@ -51,24 +102,19 @@ export function ScanSim({ dispatch }: { dispatch: (a: Action) => void }) {
                 >
                   {done ? '✓' : i + 1}
                 </span>
-                <span className={done ? 'text-[var(--muted)] line-through' : ''}>{prompt}</span>
+                <span className={`min-w-0 flex-1 ${done ? 'text-[var(--muted)]' : ''}`}>{prompt}</span>
+                {photo && <img src={photo.url} alt={`Your photo for: ${prompt}`} className="h-9 w-9 shrink-0 rounded-md border border-[var(--line)] object-cover" />}
               </li>
             )
           })}
         </ol>
       </Card>
-      <p className="text-xs text-[var(--muted)]">
-        {captured} of {CAPTURE_SCRIPT.length} shots · photos would upload to private storage over signed links; a guided-video mode arrives later.
-      </p>
+
       <div className="flex justify-between">
         <Button variant="ghost" onClick={() => dispatch({ type: 'GO', step: 'questionnaire' })}>
           Back
         </Button>
-        {captured < CAPTURE_SCRIPT.length ? (
-          <Button onClick={() => setCaptured(captured + 1)}>Simulate shot {captured + 1}</Button>
-        ) : (
-          <Button onClick={() => setIdentifying(true)}>Identify items</Button>
-        )}
+        {captured >= CAPTURE_SCRIPT.length && <Button onClick={() => setIdentifying(true)}>Identify items</Button>}
       </div>
     </div>
   )
@@ -88,6 +134,23 @@ export function Review({ state, dispatch }: { state: AppState; dispatch: (a: Act
       <SectionTitle sub="You have the final say on every identification. Confirm, correct, or remove each item — corrections also teach the system.">
         Here's what we think we saw
       </SectionTitle>
+
+      {state.photos.length > 0 && (
+        <Card tone="soft">
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">Your shots — kept on this device</p>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {state.photos.map((p) => (
+                <img key={p.step} src={p.url} alt={`Shot ${p.step + 1}`} className="h-16 w-16 shrink-0 rounded-lg border border-[var(--line)] object-cover" />
+              ))}
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--muted)]">
+              In this demo the identification list below is pre-scripted, not read from your photos. The real app sends photos to a vision model
+              through a private backend and returns this same kind of list — built from what you actually own.
+            </p>
+          </div>
+        </Card>
+      )}
 
       <div className="flex flex-col gap-3">
         {DETECTED.map((d) => {

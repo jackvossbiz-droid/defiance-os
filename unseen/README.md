@@ -4,10 +4,12 @@ Phase 0 deliverable per `../docs/BUILD-ROADMAP.md`: the clickable Kitchen Scan p
 
 ## Apps
 
-- `apps/prototype` — the Phase 0 clickable web prototype (React + Vite + Tailwind, TypeScript). Fully mocked:
-  no camera, no accounts, no network calls, no real AI. The deterministic scoring engine
-  (`src/lib/scoring.ts`) implements `docs/EXPOSURE-SCORING-SYSTEM.md` §4 against the versioned rule set
-  (`src/data/ruleset.v0.json`), and its tests pin the spec's worked examples.
+- `apps/prototype` — the Phase 0 clickable web prototype (React + Vite + Tailwind, TypeScript). No accounts,
+  no network calls, no real AI. Photo capture is real (device camera on phones, file picker on desktop) but
+  strictly client-side — photos never leave the browser — and the identification list is a scripted stand-in
+  for the Phase 1 vision backend. The deterministic scoring engine (`src/lib/scoring.ts`) implements
+  `docs/EXPOSURE-SCORING-SYSTEM.md` §4 against the versioned rule set (`src/data/ruleset.v0.json`), and its
+  tests pin the spec's worked examples.
 
 ```bash
 cd apps/prototype

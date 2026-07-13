@@ -32,7 +32,7 @@ export default function App() {
         {state.step === 'welcome' && <Welcome dispatch={dispatch} />}
         {state.step === 'profile' && <Profile state={state} dispatch={dispatch} />}
         {state.step === 'questionnaire' && <Questionnaire state={state} dispatch={dispatch} />}
-        {state.step === 'scan' && <ScanSim dispatch={dispatch} />}
+        {state.step === 'scan' && <ScanSim state={state} dispatch={dispatch} />}
         {state.step === 'review' && <Review state={state} dispatch={dispatch} />}
         {state.step === 'followups' && <FollowUps state={state} dispatch={dispatch} />}
         {state.step === 'results' && <Results state={state} dispatch={dispatch} />}

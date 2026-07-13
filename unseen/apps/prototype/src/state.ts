@@ -39,6 +39,9 @@ export interface AppState {
   step: Step
   profile: { goal: string | null; usState: string; householdSize: string }
   answers: Record<string, string | null>
+  /** Guided-scan progress: shots completed and any photos taken (object URLs, never uploaded). */
+  scanShotsDone: number
+  photos: { step: number; url: string }[]
   scanComplete: boolean
   decisions: Record<string, ReviewDecision>
   addedItems: { key: string; catalogId: string }[]
@@ -55,6 +58,8 @@ export const initialState: AppState = {
   step: 'welcome',
   profile: { goal: null, usState: '', householdSize: '' },
   answers: {},
+  scanShotsDone: 0,
+  photos: [],
   scanComplete: false,
   decisions: Object.fromEntries(DETECTED.map((d) => [d.key, { kind: 'pending' } as ReviewDecision])),
   addedItems: [],
@@ -71,6 +76,7 @@ export type Action =
   | { type: 'GO'; step: Step }
   | { type: 'SET_PROFILE'; field: keyof AppState['profile']; value: string }
   | { type: 'ANSWER'; questionId: string; value: string | null }
+  | { type: 'SHOT_DONE'; photoUrl: string | null }
   | { type: 'SCAN_DONE' }
   | { type: 'DECIDE'; key: string; decision: ReviewDecision }
   | { type: 'ADD_ITEM'; catalogId: string }
@@ -174,6 +180,14 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, profile: { ...state.profile, [action.field]: action.value } }
     case 'ANSWER':
       return { ...state, answers: { ...state.answers, [action.questionId]: action.value } }
+    case 'SHOT_DONE': {
+      const step = state.scanShotsDone
+      return {
+        ...state,
+        scanShotsDone: step + 1,
+        photos: action.photoUrl ? [...state.photos, { step, url: action.photoUrl }] : state.photos,
+      }
+    }
     case 'SCAN_DONE':
       return { ...state, scanComplete: true }
     case 'DECIDE':
