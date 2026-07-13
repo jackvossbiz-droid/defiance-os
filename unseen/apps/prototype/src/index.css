@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* UNSEEN prototype — deliberately single-theme: white, minimal, professional.
+   Pure white ground, hairline borders, near-black ink and controls; color is
+   reserved for the small confidence chips. The app renders identically in any
+   host theme (light or dark viewers), by design. */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f6f7;
+  --ink: #17191c;
+  --muted: #6a7076;
+  --line: #e7e9ec;
+  --accent: #17191c;
+  --on-accent: #ffffff;
+  --accent-soft: #f0f1f3;
+  --band-high: #0b7a55;
+  --band-high-soft: #e9f5f0;
+  --band-med: #96690a;
+  --band-med-soft: #faf3e3;
+  --band-low: #6a7076;
+  --band-low-soft: #f2f3f5;
+  --band-rt: #5e54a8;
+  --band-rt-soft: #efedf9;
+  --focus: #17191c;
+}
+
+html,
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wordmark {
+  letter-spacing: 0.32em;
+  font-weight: 650;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
