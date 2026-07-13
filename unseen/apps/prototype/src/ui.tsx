@@ -16,10 +16,10 @@ export function Button({
   disabled?: boolean
   small?: boolean
 }) {
-  const base = `inline-flex items-center justify-center rounded-full font-medium transition-colors ${small ? 'px-3 py-1.5 text-sm' : 'px-5 py-2.5'}`
+  const base = `inline-flex items-center justify-center rounded-lg font-medium transition-colors ${small ? 'px-3 py-1.5 text-sm' : 'px-5 py-2.5 text-sm'}`
   const look =
     variant === 'primary'
-      ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90'
+      ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-85'
       : variant === 'ghost'
         ? 'border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-2)]'
         : 'bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--line)]'
@@ -32,7 +32,7 @@ export function Button({
 
 export function Card({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'soft' }) {
   return (
-    <div className={`rounded-2xl border border-[var(--line)] ${tone === 'soft' ? 'bg-[var(--surface-2)]' : 'bg-[var(--surface)]'} p-4`}>
+    <div className={`rounded-xl border border-[var(--line)] ${tone === 'soft' ? 'bg-[var(--surface-2)]' : 'bg-[var(--surface)]'} p-4`}>
       {children}
     </div>
   )
@@ -67,19 +67,19 @@ export function DataClassChip({ cls }: { cls: DataClass }) {
   return (
     <span
       title={m.hint}
-      className="inline-flex items-center rounded-md border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-[var(--muted)]"
+      className="inline-flex items-center rounded border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[var(--muted)]"
     >
       {m.label}
     </span>
   )
 }
 
-/** Thin magnitude meter for IRE / HPS — single teal hue, value also shown as a number. */
+/** Thin magnitude meter for IRE / HPS — near-black fill, value always shown as a number too. */
 export function Meter({ value, max = 100, label }: { value: number; max?: number; label: string }) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100))
   return (
-    <div role="meter" aria-valuenow={displayScore(value)} aria-valuemin={0} aria-valuemax={max} aria-label={label} className="h-1.5 w-full rounded-full bg-[var(--surface-2)]">
-      <div className="h-1.5 rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
+    <div role="meter" aria-valuenow={displayScore(value)} aria-valuemin={0} aria-valuemax={max} aria-label={label} className="h-1 w-full rounded-full bg-[var(--surface-2)]">
+      <div className="h-1 rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
     </div>
   )
 }
@@ -96,17 +96,16 @@ export function Disclaimer() {
 
 export function DemoBanner() {
   return (
-    <div className="rounded-lg bg-[var(--band-med-soft)] px-3 py-2 text-xs leading-snug text-[var(--band-med)]" role="note">
-      <strong>Clickable prototype.</strong> Every identification, material, evidence value, and price here is mocked or an illustrative placeholder —
-      not a real assessment.
-    </div>
+    <p className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] leading-snug text-[var(--muted)]" role="note">
+      Prototype — every identification, material, evidence value, and price is mocked or an illustrative placeholder.
+    </p>
   )
 }
 
 export function SectionTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
-    <header className="space-y-1">
-      <h2 className="text-xl font-semibold" style={{ textWrap: 'balance' }}>
+    <header className="space-y-1.5">
+      <h2 className="text-xl font-semibold tracking-tight" style={{ textWrap: 'balance' }}>
         {children}
       </h2>
       {sub ? <p className="text-sm leading-relaxed text-[var(--muted)]">{sub}</p> : null}
@@ -137,9 +136,9 @@ export function OptionList({
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(opt)}
-            className={`rounded-xl border px-4 py-2.5 text-left text-sm transition-colors ${
+            className={`rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${
               selected
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-medium text-[var(--ink)]'
+                ? 'border-[var(--ink)] bg-[var(--accent-soft)] font-medium text-[var(--ink)]'
                 : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-2)]'
             }`}
           >

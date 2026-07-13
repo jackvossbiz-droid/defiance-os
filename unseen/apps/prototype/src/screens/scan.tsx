@@ -91,16 +91,12 @@ export function Review({ state, dispatch }: { state: AppState; dispatch: (a: Act
 
       <div className="flex flex-col gap-3">
         {DETECTED.map((d) => {
-          const entry = catalogById(d.catalogId)
           const decision = state.decisions[d.key]
           const lowConfidence = d.modelIdc < 0.6
           return (
             <Card key={d.key} tone={decision.kind === 'removed' ? 'soft' : 'default'}>
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl" aria-hidden="true">
-                    {entry.icon}
-                  </span>
                   <div className="min-w-0 flex-1">
                     <p className="font-medium leading-snug">{d.modelLabel}</p>
                     <p className="num text-xs text-[var(--muted)]">
@@ -271,10 +267,7 @@ export function FollowUps({ state, dispatch }: { state: AppState; dispatch: (a: 
       </SectionTitle>
       <Card>
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-            <span aria-hidden="true">{entry?.icon}</span>
-            <span>{entry?.name ?? detected?.modelLabel ?? 'Item'}</span>
-          </div>
+          <p className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">{entry?.name ?? detected?.modelLabel ?? 'Item'}</p>
           <p className="text-base font-medium" style={{ textWrap: 'balance' }}>
             {q.text}
           </p>

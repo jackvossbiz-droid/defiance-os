@@ -1,93 +1,31 @@
 @import "tailwindcss";
 
-/* UNSEEN prototype design tokens.
-   Palette: spruce teal accent on cool paper; amber = Medium confidence,
-   violet = Requires Testing. No alarm reds — calm, precise, never paranoid.
-   Both themes are deliberate; the viewer's toggle (data-theme) must win. */
-:root {
-  --ground: #f2f6f3;
-  --surface: #ffffff;
-  --surface-2: #e9efec;
-  --ink: #22312e;
-  --muted: #5d6e69;
-  --line: #d7e0db;
-  --accent: #1f6f62;
-  --on-accent: #ffffff;
-  --accent-soft: #ddebe6;
-  --band-high: #1f6f62;
-  --band-high-soft: #ddebe6;
-  --band-med: #8a6f24;
-  --band-med-soft: #f1ead3;
-  --band-low: #5f6f6a;
-  --band-low-soft: #e4eae7;
-  --band-rt: #63549e;
-  --band-rt-soft: #e8e4f4;
-  --focus: #1f6f62;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #111815;
-    --surface: #1a2320;
-    --surface-2: #222d29;
-    --ink: #e3ece7;
-    --muted: #94a49e;
-    --line: #2d3934;
-    --accent: #64b6a4;
-    --on-accent: #0d1512;
-    --accent-soft: #23413a;
-    --band-high: #64b6a4;
-    --band-high-soft: #23413a;
-    --band-med: #cfa952;
-    --band-med-soft: #3a3320;
-    --band-low: #91a19b;
-    --band-low-soft: #27312d;
-    --band-rt: #a89ddb;
-    --band-rt-soft: #2c2745;
-    --focus: #64b6a4;
-  }
-}
-
-:root[data-theme="dark"] {
-  --ground: #111815;
-  --surface: #1a2320;
-  --surface-2: #222d29;
-  --ink: #e3ece7;
-  --muted: #94a49e;
-  --line: #2d3934;
-  --accent: #64b6a4;
-  --on-accent: #0d1512;
-  --accent-soft: #23413a;
-  --band-high: #64b6a4;
-  --band-high-soft: #23413a;
-  --band-med: #cfa952;
-  --band-med-soft: #3a3320;
-  --band-low: #91a19b;
-  --band-low-soft: #27312d;
-  --band-rt: #a89ddb;
-  --band-rt-soft: #2c2745;
-  --focus: #64b6a4;
-}
-
+/* UNSEEN prototype — deliberately single-theme: white, minimal, professional.
+   Pure white ground, hairline borders, near-black ink and controls; color is
+   reserved for the small confidence chips. The app renders identically in any
+   host theme (light or dark viewers), by design. */
+:root,
+:root[data-theme="dark"],
 :root[data-theme="light"] {
-  --ground: #f2f6f3;
+  color-scheme: light;
+  --ground: #ffffff;
   --surface: #ffffff;
-  --surface-2: #e9efec;
-  --ink: #22312e;
-  --muted: #5d6e69;
-  --line: #d7e0db;
-  --accent: #1f6f62;
+  --surface-2: #f5f6f7;
+  --ink: #17191c;
+  --muted: #6a7076;
+  --line: #e7e9ec;
+  --accent: #17191c;
   --on-accent: #ffffff;
-  --accent-soft: #ddebe6;
-  --band-high: #1f6f62;
-  --band-high-soft: #ddebe6;
-  --band-med: #8a6f24;
-  --band-med-soft: #f1ead3;
-  --band-low: #5f6f6a;
-  --band-low-soft: #e4eae7;
-  --band-rt: #63549e;
-  --band-rt-soft: #e8e4f4;
-  --focus: #1f6f62;
+  --accent-soft: #f0f1f3;
+  --band-high: #0b7a55;
+  --band-high-soft: #e9f5f0;
+  --band-med: #96690a;
+  --band-med-soft: #faf3e3;
+  --band-low: #6a7076;
+  --band-low-soft: #f2f3f5;
+  --band-rt: #5e54a8;
+  --band-rt-soft: #efedf9;
+  --focus: #17191c;
 }
 
 html,
@@ -100,7 +38,7 @@ body {
 
 .wordmark {
   letter-spacing: 0.32em;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .num {

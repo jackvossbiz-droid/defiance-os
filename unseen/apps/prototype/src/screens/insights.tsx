@@ -78,9 +78,6 @@ export function Results({ state, dispatch }: { state: AppState; dispatch: (a: Ac
             <Card key={item.key}>
               <button type="button" className="w-full text-left" onClick={() => setOpenKey(open ? null : item.key)} aria-expanded={open}>
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl" aria-hidden="true">
-                    {entry.icon}
-                  </span>
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <p className="font-medium leading-snug">{entry.name}</p>
@@ -197,9 +194,6 @@ export function Results({ state, dispatch }: { state: AppState; dispatch: (a: Ac
           return (
             <Card key={item.key} tone="soft">
               <div className="flex items-center gap-3">
-                <span className="text-2xl" aria-hidden="true">
-                  {entry.icon}
-                </span>
                 <div>
                   <p className="font-medium">{entry.name}</p>
                   <p className="text-xs text-[var(--muted)]">Not yet assessed — we show nothing rather than invent a number.</p>

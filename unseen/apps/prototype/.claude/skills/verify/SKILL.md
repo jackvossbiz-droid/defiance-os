@@ -36,3 +36,6 @@ Gotchas:
 - UI copy uses typographic apostrophes (’) — Playwright `getByRole(name:)` must match them exactly.
 - Step label (header) duplicates screen headings — use `getByRole('heading', …)` for waits.
 - The scan → review transition has a ~1.4 s simulated identification delay.
+- Cards are `div.rounded-xl` (used as the card-scoping locator).
+- The app is deliberately single-theme (white); a host stamping `data-theme="dark"` must NOT change it —
+  verify by loading the bundle inside a `<html data-theme="dark">` skeleton.
