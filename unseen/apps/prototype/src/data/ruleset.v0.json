@@ -1,0 +1,27 @@
+{
+  "version": "v0.1.0-prototype",
+  "status": "PLACEHOLDER — every scientific value in this rule set (E norms, multipliers, pathway weights, thresholds) is an illustrative planning value that requires expert review before any beta. See docs/EXPOSURE-SCORING-SYSTEM.md.",
+  "normE": [0, 0.25, 0.5, 0.75, 1.0],
+  "normF": [0, 0.25, 0.5, 0.75, 1.0],
+  "useConditionMultipliers": {
+    "heating_high": 1.25,
+    "heating_moderate": 1.1,
+    "visible_wear_abrasion": 1.25,
+    "age_over_5_years": 1.1,
+    "fat_or_acid_food_contact": 1.1,
+    "aerosolizing_use": 1.2,
+    "sealed_or_display_only": 0.6
+  },
+  "uClamp": [0.5, 2.0],
+  "pathwayWeights": { "ingestion": 1.0, "inhalation": 0.8, "dermal": 0.5 },
+  "bandThresholds": { "high": 0.8, "medium": 0.5 },
+  "bandWeights": { "high": 1.0, "medium": 0.8, "low": 0.6, "requires_testing": 0.5 },
+  "costFactorClamp": [1.0, 4.0],
+  "defaultBudgetUsd": 50,
+  "queueInclusion": { "minIre": 10, "minAvoidability": 0.2 },
+  "diversityGuard": { "maxPerCategoryInTopWindow": 2, "topWindow": 5 },
+  "dataFreshness": { "fullFreshnessMonths": 12, "decayPerMonth": 0.02 },
+  "mcLadder": { "visualCap": 0.7, "followup": 0.85, "catalogMatch": 0.95, "lab": 1.0 },
+  "hps": { "majorContributorShare": 0.1 },
+  "followUpCaps": { "perItem": 3, "perSession": 5 }
+}
